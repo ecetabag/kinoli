@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaan Tabağ Doğum Günü Çekilişi</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #001a33 0%, #003366 50%, #001a4d 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      animation: twinkle var(--d, 3s) infinite ease-in-out;
+      opacity: 0;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.8); }
+      50%       { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* ── Top banner ── */
+    .top-banner {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      text-align: center;
+      padding: 10px 16px;
+      background: linear-gradient(90deg, rgba(0,180,255,0.15), rgba(0,255,200,0.2), rgba(0,180,255,0.15));
+      border-bottom: 1px solid rgba(0,220,255,0.3);
+      backdrop-filter: blur(4px);
+    }
+    .top-banner-text {
+      font-size: clamp(0.75rem, 2.8vw, 1.05rem);
+      font-weight: 800;
+      color: #00eeff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 0 14px #00aaff;
+      animation: banner-glow 2s ease-in-out infinite alternate;
+    }
+    @keyframes banner-glow {
+      from { text-shadow: 0 0 10px #00aaff; }
+      to   { text-shadow: 0 0 28px #00ffee, 0 0 50px #0088ff; }
+    }
+
+    .scene {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      margin-top: 40px;
+    }
+
+    .title {
+      font-size: clamp(1.4rem, 5vw, 2.2rem);
+      color: #00eeff;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-shadow: 0 0 20px #00aaff, 0 0 40px #0055ff;
+      animation: pulse-title 2s infinite ease-in-out;
+      text-align: center;
+    }
+    @keyframes pulse-title {
+      0%, 100% { text-shadow: 0 0 20px #00aaff, 0 0 40px #0055ff; }
+      50%       { text-shadow: 0 0 40px #00ffee, 0 0 80px #00aaff; }
+    }
+
+    /* ── Gift Box ── */
+    #gift-wrap {
+      cursor: pointer;
+      position: relative;
+      width: 180px;
+      height: 180px;
+      filter: drop-shadow(0 0 30px #00aaff88);
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-14px); }
+    }
+    #gift-wrap:hover { animation: none; transform: scale(1.08); }
+
+    .gift-box {
+      width: 160px;
+      height: 140px;
+      background: linear-gradient(145deg, #0055cc, #0088ff);
+      border-radius: 12px;
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 8px 30px rgba(0,100,255,0.5), inset 0 2px 8px rgba(255,255,255,0.3);
+    }
+    .gift-box::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 100%;
+      background: rgba(255,255,255,0.25);
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 4px;
+    }
+
+    .gift-lid {
+      width: 170px;
+      height: 44px;
+      background: linear-gradient(145deg, #003399, #0055cc);
+      border-radius: 10px;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 4px 20px rgba(0,80,200,0.5), inset 0 2px 8px rgba(255,255,255,0.2);
+      z-index: 2;
+    }
+    .gift-lid::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 100%;
+      background: rgba(255,255,255,0.2);
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 4px;
+    }
+
+    .bow {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      width: 70px;
+      height: 50px;
+    }
+    .bow-left, .bow-right {
+      position: absolute;
+      width: 32px;
+      height: 32px;
+      border-radius: 50% 0 50% 0;
+      background: linear-gradient(135deg, #00ffee, #00aadd);
+      box-shadow: 0 0 12px #00ddff;
+    }
+    .bow-left  { top: 0; left: 0;  transform: rotate(-40deg); }
+    .bow-right { top: 0; right: 0; transform: rotate(40deg) scaleX(-1); }
+    .bow-center {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: #00ffee;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 12px #00ddff, 0 0 24px #0088ff;
+    }
+
+    .lid-open { animation: open-lid 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    @keyframes open-lid {
+      to { transform: translateX(-50%) translateY(-80px) rotate(-25deg); opacity: 0; }
+    }
+    .bow-open { animation: open-bow 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    @keyframes open-bow {
+      to { transform: translateX(-50%) translateY(-110px) rotate(-30deg) scale(0.5); opacity: 0; }
+    }
+
+    .hint {
+      color: rgba(255,255,255,0.7);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: blink 1.4s infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 0.7; }
+      50%       { opacity: 0.2; }
+    }
+
+    /* ── Reward panel ── */
+    #reward-panel {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      animation: pop-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes pop-in {
+      0%   { transform: scale(0.3); opacity: 0; }
+      100% { transform: scale(1);   opacity: 1; }
+    }
+
+    .reward-label {
+      font-size: clamp(1.1rem, 4vw, 1.5rem);
+      color: #ffffff;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .money-display {
+      font-size: clamp(3.5rem, 14vw, 7rem);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -2px;
+      line-height: 1;
+      animation: money-glow 0.8s infinite alternate;
+    }
+    @keyframes money-glow {
+      from { text-shadow: 0 0 20px #00eeff, 0 0 40px #0088ff; }
+      to   { text-shadow: 0 0 50px #00ffee, 0 0 100px #00aaff, 0 0 150px #0055ff; }
+    }
+    .money-display .currency {
+      font-size: 0.45em;
+      vertical-align: super;
+      color: #00eeff;
+    }
+
+    .bar-wrap {
+      width: min(340px, 80vw);
+      height: 22px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid rgba(0,200,255,0.3);
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00aaff, #00ffee, #aaffee);
+      border-radius: 999px;
+      transition: width 0.15s linear;
+      box-shadow: 0 0 10px #00aaff;
+    }
+
+    /* ── Modal overlay ── */
+    #choice-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,30,0.78);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(6px);
+    }
+    #choice-overlay.visible { display: flex; }
+
+    .choice-box {
+      background: linear-gradient(145deg, #001833, #003366);
+      border: 2px solid rgba(0,200,255,0.2);
+      border-radius: 24px;
+      padding: 36px 32px;
+      max-width: min(440px, 90vw);
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 0 60px rgba(0,120,255,0.4);
+      animation: pop-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .choice-title {
+      font-size: clamp(1.3rem, 5vw, 1.9rem);
+      font-weight: 900;
+      color: #00eeff;
+      text-shadow: 0 0 20px #00aaff;
+      line-height: 1.3;
+    }
+
+    .choice-amount {
+      font-size: clamp(2.8rem, 12vw, 5rem);
+      font-weight: 900;
+      color: #fff;
+      animation: money-glow 0.8s infinite alternate;
+    }
+
+    .choice-sub {
+      font-size: clamp(0.9rem, 3vw, 1.05rem);
+      color: rgba(255,255,255,0.8);
+      line-height: 1.6;
+    }
+
+    .choice-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .btn-safe {
+      flex: 1;
+      min-width: 130px;
+      padding: 15px 18px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #001833;
+      background: linear-gradient(135deg, #00eeff, #0099cc);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 30px rgba(0,180,255,0.5);
+      transition: transform 0.15s, box-shadow 0.15s;
+      line-height: 1.4;
+    }
+    .btn-safe:hover { transform: scale(1.05); box-shadow: 0 10px 40px rgba(0,200,255,0.8); }
+
+    .btn-gamble {
+      flex: 1;
+      min-width: 130px;
+      padding: 15px 18px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #ff6600, #cc3300);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 30px rgba(255,100,0,0.5);
+      transition: transform 0.15s, box-shadow 0.15s;
+      animation: gamble-pulse 1.2s ease-in-out infinite alternate;
+      line-height: 1.4;
+    }
+    .btn-gamble:hover { transform: scale(1.05); box-shadow: 0 10px 40px rgba(255,100,0,0.8); }
+    @keyframes gamble-pulse {
+      from { box-shadow: 0 6px 20px rgba(255,100,0,0.5); }
+      to   { box-shadow: 0 6px 40px rgba(255,150,0,0.9), 0 0 60px rgba(255,80,0,0.4); }
+    }
+
+    .risk-label {
+      font-size: 0.75rem;
+      color: rgba(0,220,255,0.6);
+      margin-top: -8px;
+    }
+
+    .shake { animation: shake 0.5s ease; }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      20%      { transform: translateX(-8px); }
+      40%      { transform: translateX(8px); }
+      60%      { transform: translateX(-6px); }
+      80%      { transform: translateX(6px); }
+    }
+
+    /* ── Claim button ── */
+    #claim-btn {
+      display: none;
+      padding: 18px 52px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #001833;
+      background: linear-gradient(135deg, #00eeff, #00aadd, #0066ff);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: 0 8px 40px rgba(0,180,255,0.6);
+      animation: btn-bounce 0.6s ease-in-out infinite alternate;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    #claim-btn:hover { transform: scale(1.08); box-shadow: 0 12px 60px rgba(0,200,255,0.9); }
+    @keyframes btn-bounce {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-6px); }
+    }
+
+    /* ── Final message ── */
+    #final-msg {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      animation: pop-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      text-align: center;
+      padding: 0 20px;
+    }
+    .final-emoji { font-size: 5rem; animation: spin-once 0.8s ease-out; }
+    @keyframes spin-once {
+      from { transform: rotate(-180deg) scale(0); }
+      to   { transform: rotate(0deg) scale(1); }
+    }
+    .final-title {
+      font-size: clamp(1.6rem, 6vw, 2.8rem);
+      font-weight: 900;
+      color: #00eeff;
+      text-shadow: 0 0 30px #0088ff;
+      line-height: 1.2;
+    }
+    .final-amount-display {
+      font-size: clamp(2rem, 8vw, 3.5rem);
+      font-weight: 900;
+      color: #00ffee;
+      text-shadow: 0 0 30px #00aaff;
+    }
+    .final-sub {
+      font-size: clamp(1rem, 3.5vw, 1.3rem);
+      color: rgba(255,255,255,0.85);
+      background: rgba(0,150,255,0.08);
+      border: 1px solid rgba(0,200,255,0.2);
+      border-radius: 16px;
+      padding: 16px 28px;
+      line-height: 1.7;
+      max-width: 420px;
+    }
+    .final-sub strong { color: #00eeff; font-size: 1.1em; }
+
+    /* ── Confetti ── */
+    .confetti-piece {
+      position: fixed;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 999;
+      animation: confetti-fall var(--dur, 3s) var(--delay, 0s) ease-in forwards;
+    }
+    @keyframes confetti-fall {
+      0%   { transform: translateY(-20px) rotate(0deg)   translateX(0);   opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg) translateX(var(--dx,0px)); opacity: 0; }
+    }
+
+    .particle {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 998;
+      animation: burst var(--dur, 0.8s) ease-out forwards;
+    }
+    @keyframes burst {
+      0%   { transform: translate(0,0) scale(1);                     opacity: 1; }
+      100% { transform: translate(var(--tx,0),var(--ty,0)) scale(0); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top banner -->
+  <div class="top-banner">
+    <span class="top-banner-text">🎂 Kaan Tabağ Doğum Günü Çekilişi 🎂</span>
+  </div>
+
+  <div class="stars" id="stars"></div>
+
+  <!-- Modal -->
+  <div id="choice-overlay">
+    <div class="choice-box" id="choice-box"></div>
+  </div>
+
+  <div class="scene">
+
+    <!-- Phase 1: Gift -->
+    <div id="phase-gift" style="display:flex;flex-direction:column;align-items:center;gap:24px;">
+      <p class="title">🎁 Sana Bir Sürpriz Var!</p>
+      <div id="gift-wrap" onclick="openGift()">
+        <div class="bow" id="bow">
+          <div class="bow-left"></div>
+          <div class="bow-right"></div>
+          <div class="bow-center"></div>
+        </div>
+        <div class="gift-lid" id="lid"></div>
+        <div class="gift-box"></div>
+      </div>
+      <p class="hint">👆 Aç bakalım!</p>
+    </div>
+
+    <!-- Phase 2: Reward counter -->
+    <div id="reward-panel">
+      <p class="reward-label">🎉 Tebrikler! Kazandığın miktar:</p>
+      <div class="money-display">
+        <span class="currency">$</span><span id="amount">10</span>
+      </div>
+      <div class="bar-wrap"><div class="bar-fill" id="bar"></div></div>
+      <p id="counter-hint" style="color:rgba(0,220,255,0.5);font-size:0.85rem;letter-spacing:1px;">Artıyor...</p>
+    </div>
+
+    <button id="claim-btn" onclick="claimReward()">💰 TALEP ET</button>
+
+    <!-- Phase 3: Final -->
+    <div id="final-msg">
+      <div class="final-emoji">😂</div>
+      <p class="final-title">Para Gönderildi!</p>
+      <div class="final-amount-display" id="final-amount-display">$200</div>
+      <div class="final-sub">
+        Para <strong>Ece tarafından</strong> Oğuz Tabağ'ın hesabına gönderildi 🏦<br/>
+        Almak istiyorsan… <strong>annemden iste!</strong> 🙏😄
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* ── Stars ── */
+    const starsEl = document.getElementById('stars');
+    for (let i = 0; i < 120; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 3 + 1;
+      s.style.cssText = `width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${(Math.random()*4+1.5).toFixed(1)}s;animation-delay:${(Math.random()*5).toFixed(1)}s;`;
+      starsEl.appendChild(s);
+    }
+
+    const COLORS = ['#00eeff','#0088ff','#00ffcc','#66ddff','#ffffff','#ff6600','#ffcc00','#aaffee'];
+
+    function spawnConfetti(count = 80) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.cssText = `left:${Math.random()*100}vw;top:-20px;background:${COLORS[Math.floor(Math.random()*COLORS.length)]};--dur:${(Math.random()*2+2).toFixed(1)}s;--delay:${(Math.random()*1.5).toFixed(2)}s;--dx:${(Math.random()*160-80).toFixed(0)}px;transform:rotate(${Math.random()*360}deg);width:${Math.floor(Math.random()*14+6)}px;height:${Math.floor(Math.random()*8+4)}px;`;
+        document.body.appendChild(el);
+        el.addEventListener('animationend', () => el.remove());
+      }
+    }
+
+    function spawnBurst(cx, cy, count = 24) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'particle';
+        const angle = (i / count) * 360;
+        const dist  = 80 + Math.random() * 120;
+        const rad   = angle * Math.PI / 180;
+        el.style.cssText = `left:${cx}px;top:${cy}px;background:${COLORS[Math.floor(Math.random()*COLORS.length)]};--tx:${(Math.cos(rad)*dist).toFixed(0)}px;--ty:${(Math.sin(rad)*dist).toFixed(0)}px;--dur:${(0.5+Math.random()*0.5).toFixed(2)}s;width:${Math.floor(Math.random()*10+6)}px;height:${Math.floor(Math.random()*10+6)}px;`;
+        document.body.appendChild(el);
+        el.addEventListener('animationend', () => el.remove());
+      }
+    }
+
+    /* ── Gift open ── */
+    let opened = false;
+    function openGift() {
+      if (opened) return;
+      opened = true;
+      const gw  = document.getElementById('gift-wrap');
+      const lid = document.getElementById('lid');
+      const bow = document.getElementById('bow');
+      lid.classList.add('lid-open');
+      bow.classList.add('bow-open');
+      const rect = gw.getBoundingClientRect();
+      spawnBurst(rect.left + rect.width/2, rect.top + rect.height/2, 30);
+      setTimeout(() => {
+        spawnConfetti(60);
+        document.getElementById('phase-gift').style.display = 'none';
+        document.getElementById('reward-panel').style.display = 'flex';
+        startCounter();
+      }, 700);
+    }
+
+    /* ── Counter ── */
+    let currentAmount = 10;
+
+    const MILESTONES_A = [
+      { val: 10 },
+      { val: 50,  dur: 900 },
+      { val: 100, dur: 900 },
+      { val: 200, dur: 900 },
+    ];
+    const MILESTONES_B = [
+      { val: 200 },
+      { val: 300, dur: 700 },
+      { val: 400, dur: 700 },
+    ];
+
+    function animateTo(target, duration, onDone) {
+      const start  = currentAmount;
+      const startT = performance.now();
+      const amountEl = document.getElementById('amount');
+      const barEl    = document.getElementById('bar');
+      function step(now) {
+        const t     = Math.min((now - startT) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const val   = Math.round(start + (target - start) * eased);
+        amountEl.textContent = val;
+        barEl.style.width = (val / 400 * 100) + '%';
+        if (t < 1) { requestAnimationFrame(step); }
+        else { currentAmount = target; onDone && onDone(); }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function startCounter() {
+      currentAmount = 10;
+      document.getElementById('amount').textContent = '10';
+      document.getElementById('bar').style.width = '2.5%';
+      let idx = 1;
+      function next() {
+        if (idx >= MILESTONES_A.length) { setTimeout(showChoiceStep, 500); return; }
+        spawnBurst(window.innerWidth/2, window.innerHeight*0.35, 16);
+        animateTo(MILESTONES_A[idx].val, MILESTONES_A[idx].dur, () => { idx++; next(); });
+      }
+      animateTo(50, 900, () => { idx++; next(); });
+    }
+
+    /* ── Modal steps ── */
+    const STEPS = [
+      {
+        title: '🤔 Karar Zamanı!',
+        amount: true,
+        body: 'Elinde <strong style="color:#00eeff">$200</strong> var.<br/>Güvenli mi oynarsın, yoksa daha fazlası için risk alır mısın?',
+        buttons: [
+          { label: '✅ $200 Al<br/><small style="font-weight:400;font-size:0.8em">Güvenli seçim</small>', cls: 'btn-safe', action: 'safe' },
+          { label: '🎰 Şansını Dene<br/><small style="font-weight:400;font-size:0.8em">$400\'e çık!</small>', cls: 'btn-gamble', action: 'gamble' },
+        ],
+        risk: '⚠️ Şansını denersen geri dönüş yok!',
+      },
+      {
+        title: '🧐 Emin misin?',
+        amount: false,
+        body: 'Gerçekten <strong style="color:#00eeff">$200</strong> ile yetinmek mi istiyorsun?<br/>Belki biraz daha beklemeliydin… 👀',
+        buttons: [
+          { label: '✅ Evet, eminim!', cls: 'btn-safe', action: 'safe' },
+          { label: '🎰 Şansını Dene', cls: 'btn-gamble', action: 'gamble' },
+        ],
+        risk: null,
+      },
+      {
+        title: '😳 Gerçekten emin misin?!',
+        amount: false,
+        body: 'Son kez soruyorum...<br/><strong style="color:#ff9966">$400</strong> çok daha iyi olmaz mıydı? 🤑',
+        buttons: [
+          { label: '😤 Kesinlikle eminim!', cls: 'btn-safe', action: 'safe' },
+          { label: '🎰 Şansını Dene', cls: 'btn-gamble', action: 'gamble' },
+        ],
+        risk: null,
+      },
+      {
+        title: '😅 Tamam tamam...',
+        amount: false,
+        body: 'Peki, son karar sana kalmış.<br/>Ne yapıyorsun?',
+        buttons: [
+          { label: '▶️ Devam Et', cls: 'btn-safe', action: 'finalSafe' },
+          { label: '🎰 Şansını Dene', cls: 'btn-gamble', action: 'gamble' },
+        ],
+        risk: null,
+      },
+    ];
+
+    let currentStep = 0;
+
+    function showChoiceStep(step) {
+      currentStep = step !== undefined ? step : 0;
+      const data = STEPS[currentStep];
+      const box  = document.getElementById('choice-box');
+      let html = `<p class="choice-title">${data.title}</p>`;
+      if (data.amount) html += `<div class="choice-amount"><span style="font-size:0.45em;vertical-align:super;color:#00eeff">$</span>200</div>`;
+      html += `<p class="choice-sub">${data.body}</p>`;
+      html += `<div class="choice-buttons">`;
+      data.buttons.forEach(b => {
+        html += `<button class="${b.cls}" onclick="handleChoice('${b.action}')">${b.label}</button>`;
+      });
+      html += `</div>`;
+      if (data.risk) html += `<p class="risk-label">${data.risk}</p>`;
+      box.innerHTML = html;
+      box.style.animation = 'none';
+      void box.offsetWidth;
+      box.style.animation = '';
+      spawnConfetti(40);
+      spawnBurst(window.innerWidth/2, window.innerHeight/2, 20);
+      document.getElementById('choice-overlay').classList.add('visible');
+    }
+
+    function handleChoice(action) {
+      if (action === 'safe') {
+        const box = document.getElementById('choice-box');
+        box.classList.remove('shake');
+        void box.offsetWidth;
+        box.classList.add('shake');
+        setTimeout(() => {
+          if (currentStep < STEPS.length - 1) showChoiceStep(currentStep + 1);
+        }, 500);
+      } else if (action === 'finalSafe') {
+        document.getElementById('choice-overlay').classList.remove('visible');
+        document.getElementById('final-amount-display').textContent = '$200';
+        showFinal();
+      } else if (action === 'gamble') {
+        document.getElementById('choice-overlay').classList.remove('visible');
+        startGamble();
+      }
+    }
+
+    function startGamble() {
+      const hint = document.getElementById('counter-hint');
+      hint.textContent = '🎰 Yükseliyor!';
+      hint.style.color = '#00eeff';
+      let idx = 1;
+      function next() {
+        if (idx >= MILESTONES_B.length) {
+          hint.textContent = '🤑 Maksimum kazanç!';
+          hint.style.color = '#00eeff';
+          spawnConfetti(140);
+          spawnBurst(window.innerWidth/2, window.innerHeight/2, 50);
+          setTimeout(() => {
+            document.getElementById('final-amount-display').textContent = '$400';
+            document.getElementById('claim-btn').style.display = 'block';
+          }, 600);
+          return;
+        }
+        spawnBurst(window.innerWidth/2, window.innerHeight*0.35, 20);
+        animateTo(MILESTONES_B[idx].val, MILESTONES_B[idx].dur, () => { idx++; next(); });
+      }
+      animateTo(MILESTONES_B[1].val, MILESTONES_B[1].dur, () => { idx++; next(); });
+    }
+
+    function claimReward() {
+      spawnConfetti(150);
+      spawnBurst(window.innerWidth/2, window.innerHeight/2, 50);
+      spawnBurst(window.innerWidth/2 - 100, window.innerHeight/2 - 60, 24);
+      spawnBurst(window.innerWidth/2 + 100, window.innerHeight/2 - 60, 24);
+      document.getElementById('reward-panel').style.display = 'none';
+      document.getElementById('claim-btn').style.display    = 'none';
+      showFinal();
+    }
+
+    function showFinal() {
+      spawnConfetti(120);
+      spawnBurst(window.innerWidth/2, window.innerHeight/2, 40);
+      document.getElementById('reward-panel').style.display = 'none';
+      document.getElementById('claim-btn').style.display    = 'none';
+      document.getElementById('final-msg').style.display = 'flex';
+    }
+  </script>
+</body>
+</html>
